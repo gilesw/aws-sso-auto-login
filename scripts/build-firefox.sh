@@ -7,7 +7,7 @@ out="$root/dist/firefox"
 
 rm -rf "$out"
 mkdir -p "$out"
-cp -R "$root/background.js" "$root/popup.html" "$root/images" "$out/"
+cp -R "$root/background.js" "$root/content.js" "$root/popup.html" "$root/images" "$out/"
 
 # Firefox MV3 has no service workers, and 128 (ESR) grants host permissions at install.
 jq '.background = { scripts: ["background.js"] }

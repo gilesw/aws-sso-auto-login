@@ -1,49 +1,8 @@
 {
   "manifest_version": 3,
   "name": "AWS SSO Auto Login Extension",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Automatically approves AWS SSO logins and closes the tab",
-  "permissions": [
-    "scripting",
-    "tabs"
-  ],
-  "host_permissions": [
-    "https://device.sso.us-east-2.amazonaws.com/*",
-    "https://device.sso.us-east-1.amazonaws.com/*",
-    "https://device.sso.us-west-1.amazonaws.com/*",
-    "https://device.sso.us-west-2.amazonaws.com/*",
-    "https://device.sso.af-south-1.amazonaws.com/*",
-    "https://device.sso.ap-east-1.amazonaws.com/*",
-    "https://device.sso.ap-south-2.amazonaws.com/*",
-    "https://device.sso.ap-southeast-3.amazonaws.com/*",
-    "https://device.sso.ap-southeast-5.amazonaws.com/*",
-    "https://device.sso.ap-southeast-4.amazonaws.com/*",
-    "https://device.sso.ap-south-1.amazonaws.com/*",
-    "https://device.sso.ap-northeast-3.amazonaws.com/*",
-    "https://device.sso.ap-northeast-2.amazonaws.com/*",
-    "https://device.sso.ap-southeast-1.amazonaws.com/*",
-    "https://device.sso.ap-southeast-2.amazonaws.com/*",
-    "https://device.sso.ap-northeast-1.amazonaws.com/*",
-    "https://device.sso.ca-central-1.amazonaws.com/*",
-    "https://device.sso.ca-west-1.amazonaws.com/*",
-    "https://device.sso.eu-central-1.amazonaws.com/*",
-    "https://device.sso.eu-west-1.amazonaws.com/*",
-    "https://device.sso.eu-west-2.amazonaws.com/*",
-    "https://device.sso.eu-south-1.amazonaws.com/*",
-    "https://device.sso.eu-west-3.amazonaws.com/*",
-    "https://device.sso.eu-south-2.amazonaws.com/*",
-    "https://device.sso.eu-north-1.amazonaws.com/*",
-    "https://device.sso.eu-central-2.amazonaws.com/*",
-    "https://device.sso.il-central-1.amazonaws.com/*",
-    "https://device.sso.me-south-1.amazonaws.com/*",
-    "https://device.sso.me-central-1.amazonaws.com/*",
-    "https://device.sso.sa-east-1.amazonaws.com/*",
-    "https://device.sso.us-gov-east-1.amazonaws.com/*",
-    "https://device.sso.us-gov-west-1.amazonaws.com/*",
-    "https://*.awsapps.com/start/*",
-    "https://*.signin.aws/*",
-    "http://127.0.0.1/*"
-  ],
   "background": {
     "service_worker": "background.js"
   },
@@ -54,5 +13,58 @@
       "48": "images/aws.webp",
       "128": "images/aws.webp"
     }
-  }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://device.sso.us-east-2.amazonaws.com/*",
+        "https://device.sso.us-east-1.amazonaws.com/*",
+        "https://device.sso.us-west-1.amazonaws.com/*",
+        "https://device.sso.us-west-2.amazonaws.com/*",
+        "https://device.sso.af-south-1.amazonaws.com/*",
+        "https://device.sso.ap-east-1.amazonaws.com/*",
+        "https://device.sso.ap-south-2.amazonaws.com/*",
+        "https://device.sso.ap-southeast-3.amazonaws.com/*",
+        "https://device.sso.ap-southeast-5.amazonaws.com/*",
+        "https://device.sso.ap-southeast-4.amazonaws.com/*",
+        "https://device.sso.ap-south-1.amazonaws.com/*",
+        "https://device.sso.ap-northeast-3.amazonaws.com/*",
+        "https://device.sso.ap-northeast-2.amazonaws.com/*",
+        "https://device.sso.ap-southeast-1.amazonaws.com/*",
+        "https://device.sso.ap-southeast-2.amazonaws.com/*",
+        "https://device.sso.ap-northeast-1.amazonaws.com/*",
+        "https://device.sso.ca-central-1.amazonaws.com/*",
+        "https://device.sso.ca-west-1.amazonaws.com/*",
+        "https://device.sso.eu-central-1.amazonaws.com/*",
+        "https://device.sso.eu-west-1.amazonaws.com/*",
+        "https://device.sso.eu-west-2.amazonaws.com/*",
+        "https://device.sso.eu-south-1.amazonaws.com/*",
+        "https://device.sso.eu-west-3.amazonaws.com/*",
+        "https://device.sso.eu-south-2.amazonaws.com/*",
+        "https://device.sso.eu-north-1.amazonaws.com/*",
+        "https://device.sso.eu-central-2.amazonaws.com/*",
+        "https://device.sso.il-central-1.amazonaws.com/*",
+        "https://device.sso.me-south-1.amazonaws.com/*",
+        "https://device.sso.me-central-1.amazonaws.com/*",
+        "https://device.sso.sa-east-1.amazonaws.com/*",
+        "https://device.sso.us-gov-east-1.amazonaws.com/*",
+        "https://device.sso.us-gov-west-1.amazonaws.com/*",
+        "https://*.awsapps.com/start*",
+        "https://*.signin.aws/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "http://127.0.0.1/oauth/callback*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
 }
